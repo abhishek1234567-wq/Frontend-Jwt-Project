@@ -18,7 +18,6 @@ export const AuthContextProvider = ({ children }) => {
       .get("/auth/getMe")
       .then((res) => {
         setUser(res.data.user);
-        console.log(res.data)
       })
       .catch((err) => {
         setUser(null);
@@ -54,8 +53,6 @@ export const AuthContextProvider = ({ children }) => {
       const res = await api.post("/auth/login", { email, password });
       localStorage.setItem("token", res.data.token);
       setUser(res.data.user);
-      console.log("user is : ", res.data.user);
-      console.log("token is : ", res.data.token);
       return { success: true };
     } catch (error) {
       setUser(null);
